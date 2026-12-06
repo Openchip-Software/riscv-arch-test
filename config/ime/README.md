@@ -13,7 +13,7 @@ follow the IME specification at commit 58810918 (v0.9.0-on-main with exact E8M0 
 ## Common to all configurations
 
 - The Zvvm extensions, the `SUPPORTED_LAMBDA_SEW*` parameters and the `ZVVM_FP_*` disclosure parameters
-  come from riscv-unified-db branch `ime/fp-mx` (Openchip-Software fork). No UDB release defines them yet,
+  come from riscv-unified-db branch `fix/bug-round-2026-11` (Openchip-Software fork). No UDB release defines them yet,
   so ACT uses a local checkout of that branch through `UDB_LOCAL_PATH` (see Setup). The extension version
   is 0.9.0.
 - The lambda lists contain the values that the specification permits for the VLEN of the configuration:
@@ -106,12 +106,12 @@ UDB locks files under `$XDG_DATA_HOME` (default `~/.local/share`) with `flock`. 
 export XDG_DATA_HOME=/tmp/$USER-xdg-data
 ```
 
-UDB 0.1.18 does not define IME. Point `UDB_LOCAL_PATH` at a checkout of riscv-unified-db branch `ime/fp-mx`.
+UDB 0.1.18 does not define IME. Point `UDB_LOCAL_PATH` at a checkout of riscv-unified-db branch `fix/bug-round-2026-11`.
 The ACT Gemfile then takes the `udb`, `udb-gen`, `udb_helpers` and `idlc` gems from that checkout, and UDB
 reads the architecture data in its `spec/std/isa`:
 
 ```bash
-git clone -b ime/fp-mx https://github.com/Openchip-Software/riscv-unified-db.git
+git clone -b fix/bug-round-2026-11 https://github.com/Openchip-Software/riscv-unified-db.git
 export UDB_LOCAL_PATH=$PWD/riscv-unified-db
 ```
 

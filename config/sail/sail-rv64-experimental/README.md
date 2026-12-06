@@ -10,7 +10,7 @@ The official Sail release does not implement IME. Until it does, this configurat
 
 - The Sail IME fork, Openchip-Software/sail-riscv branch `cleanup/ime-0.9.0`. CI builds it from the commit pinned in
   `.github/scripts/install-sail-ime.sh`.
-- The IME definitions from Openchip-Software/riscv-unified-db branch `ime/fp-mx`. The released `udb` gem does not
+- The IME definitions from Openchip-Software/riscv-unified-db branch `fix/bug-round-2026-11`. The released `udb` gem does not
   define IME, so CI checks out the commit pinned in the same script and sets `UDB_LOCAL_PATH` to it.
 
 Both follow the IME specification at commit `58810918`. When a Sail release and a `udb` gem release define IME, the
