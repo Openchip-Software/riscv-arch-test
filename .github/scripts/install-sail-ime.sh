@@ -11,8 +11,8 @@ set -euo pipefail
 INSTALL_DIR="${1:?Usage: install-sail-ime.sh <install-dir>}"
 # Openchip-Software/sail-riscv, branch cleanup/ime-0.9.0
 SAIL_IME_COMMIT="0ebfc810f523fd225d02edbb78d375737141e825"
-# Openchip-Software/riscv-unified-db, branch ime/fp-mx
-UDB_IME_COMMIT="f0045fec2ee773e3753375d238c1dad66f593c91"
+# Openchip-Software/riscv-unified-db, branch fix/bug-round-2026-11
+UDB_IME_COMMIT="605601f75057180f34ea5dbbabe0737aa9a64a0a"
 
 # Shallow checkout of one commit
 fetch_commit() {
