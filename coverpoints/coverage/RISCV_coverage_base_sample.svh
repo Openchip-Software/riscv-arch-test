@@ -37,6 +37,18 @@
     `ifdef COVER_EXCEPTIONS
         exceptions_sample(hart, issue, ins);
     `endif
+    `ifdef COVER_EXCEPTIONSZVVFMM
+        exceptionszvvfmm_sample(hart, issue, ins);
+    `endif
+    `ifdef COVER_EXCEPTIONSZVVMM
+        exceptionszvvmm_sample(hart, issue, ins);
+    `endif
+    `ifdef COVER_EXCEPTIONSZVVMTLS
+        exceptionszvvmtls_sample(hart, issue, ins);
+    `endif
+    `ifdef COVER_EXCEPTIONSZVVMTTLS
+        exceptionszvvmttls_sample(hart, issue, ins);
+    `endif
     `ifdef COVER_F
         f_sample(hart, issue, ins);
     `endif
@@ -384,4 +396,16 @@
     `endif
     `ifdef COVER_ZVKSH
         zvksh_sample(hart, issue, ins);
+    `endif
+    `ifdef COVER_ZVVFMM
+        zvvfmm_sample(hart, issue, ins);
+    `endif
+    `ifdef COVER_ZVVMM
+        zvvmm_sample(hart, issue, ins);
+    `endif
+    `ifdef COVER_ZVVMTLS
+        zvvmtls_sample(hart, issue, ins);
+    `endif
+    `ifdef COVER_ZVVMTTLS
+        zvvmttls_sample(hart, issue, ins);
     `endif

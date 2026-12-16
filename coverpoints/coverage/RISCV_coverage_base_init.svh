@@ -46,6 +46,22 @@
         `cover_info("//      Exceptions - Enabled");
         `include "Exceptions_coverage_init.svh"
     `endif
+    `ifdef COVER_EXCEPTIONSZVVFMM
+        `cover_info("//      ExceptionsZvvfmm - Enabled");
+        `include "ExceptionsZvvfmm_coverage_init.svh"
+    `endif
+    `ifdef COVER_EXCEPTIONSZVVMM
+        `cover_info("//      ExceptionsZvvmm - Enabled");
+        `include "ExceptionsZvvmm_coverage_init.svh"
+    `endif
+    `ifdef COVER_EXCEPTIONSZVVMTLS
+        `cover_info("//      ExceptionsZvvmtls - Enabled");
+        `include "ExceptionsZvvmtls_coverage_init.svh"
+    `endif
+    `ifdef COVER_EXCEPTIONSZVVMTTLS
+        `cover_info("//      ExceptionsZvvmttls - Enabled");
+        `include "ExceptionsZvvmttls_coverage_init.svh"
+    `endif
     `ifdef COVER_F
         `cover_info("//      F - Enabled");
         `include "F_coverage_init.svh"
@@ -509,4 +525,20 @@
     `ifdef COVER_ZVKSH
         `cover_info("//      Zvksh - Enabled");
         `include "Zvksh_coverage_init.svh"
+    `endif
+    `ifdef COVER_ZVVFMM
+        `cover_info("//      Zvvfmm - Enabled");
+        `include "Zvvfmm_coverage_init.svh"
+    `endif
+    `ifdef COVER_ZVVMM
+        `cover_info("//      Zvvmm - Enabled");
+        `include "Zvvmm_coverage_init.svh"
+    `endif
+    `ifdef COVER_ZVVMTLS
+        `cover_info("//      Zvvmtls - Enabled");
+        `include "Zvvmtls_coverage_init.svh"
+    `endif
+    `ifdef COVER_ZVVMTTLS
+        `cover_info("//      Zvvmttls - Enabled");
+        `include "Zvvmttls_coverage_init.svh"
     `endif

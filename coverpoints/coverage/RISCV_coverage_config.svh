@@ -38,6 +38,18 @@
 `ifdef EXCEPTIONS_COVERAGE
   `include "Exceptions_coverage.svh"
 `endif
+`ifdef EXCEPTIONSZVVFMM_COVERAGE
+  `include "ExceptionsZvvfmm_coverage.svh"
+`endif
+`ifdef EXCEPTIONSZVVMM_COVERAGE
+  `include "ExceptionsZvvmm_coverage.svh"
+`endif
+`ifdef EXCEPTIONSZVVMTLS_COVERAGE
+  `include "ExceptionsZvvmtls_coverage.svh"
+`endif
+`ifdef EXCEPTIONSZVVMTTLS_COVERAGE
+  `include "ExceptionsZvvmttls_coverage.svh"
+`endif
 `ifdef F_COVERAGE
   `include "F_coverage.svh"
 `endif
@@ -385,4 +397,16 @@
 `endif
 `ifdef ZVKSH_COVERAGE
   `include "Zvksh_coverage.svh"
+`endif
+`ifdef ZVVFMM_COVERAGE
+  `include "Zvvfmm_coverage.svh"
+`endif
+`ifdef ZVVMM_COVERAGE
+  `include "Zvvmm_coverage.svh"
+`endif
+`ifdef ZVVMTLS_COVERAGE
+  `include "Zvvmtls_coverage.svh"
+`endif
+`ifdef ZVVMTTLS_COVERAGE
+  `include "Zvvmttls_coverage.svh"
 `endif
