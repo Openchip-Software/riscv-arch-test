@@ -19,8 +19,9 @@ follow the IME specification at commit 58810918 (v0.9.0-on-main with exact E8M0 
   `[tool.uv]` sources of `pyproject.toml`. That package bundles the overlay as `spec/custom/isa/ime`. Each
   UDB configuration selects it with `arch_overlay: ime`. The extension version is 0.9.0.
 - The Sail IME fork is based on Sail 0.16, and ACT requires Sail 0.17.1. Each `sail.json` therefore uses the
-  Sail 0.16 schema, and the UDB configurations declare only the extensions that Sail 0.16 configures. For
-  example, Smcdeleg, Ssccfg, Smcsrind and Sscsrind are not declared, although `sail-rv64-max` declares them.
+  Sail 0.16 schema. The UDB configurations of `sail-ime-rv64` and `sail-ime-rv64-v16384` declare only the
+  extensions that Sail 0.16 configures. For example, they do not declare Smcdeleg, Ssccfg, Smcsrind and Sscsrind,
+  although `sail-rv64-max` declares them.
 - The lambda lists contain the values that the specification permits for the VLEN of the configuration:
   VLEN/(SEW\*lambda^2) is 1, 2, 4, 8 or 16. The Sail fork supports exactly these values.
 - The `ZVVM_FP_*` parameters disclose the floating-point profile of the DUT: the group size G, the partial-sum

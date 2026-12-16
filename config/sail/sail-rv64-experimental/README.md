@@ -20,8 +20,9 @@ the job uses those releases, and the pinned commits go.
 
 The Sail IME fork is based on Sail 0.16. ACT requires Sail 0.17.1, so set `ACT_ALLOW_ANY_SAIL_VERSION=1` to run
 this configuration. `sail.json` uses the Sail 0.16 schema. It is the `sail.json` of `sail-rv64-max` before the
-Sail 0.17.1 update, with the IME and the keys that the Sail IME fork requires. `sail-rv64-experimental.yaml` therefore does not declare the extensions that
-`sail-rv64-max` added for Sail 0.17.1: Shlcofideleg, Smcdeleg, Ssccfg, Smcsrind and Sscsrind.
+Sail 0.17.1 update, with the IME and the keys that the Sail IME fork requires. `sail-rv64-experimental.yaml`
+therefore does not declare the extensions that `sail-rv64-max` added for Sail 0.17.1: Shlcofideleg, Smcdeleg,
+Ssccfg, Smcsrind and Sscsrind.
 
 `config/sail/ci.yaml` excludes this configuration from the matrix. The matrix uses the official Sail release, which
 has no IME.
