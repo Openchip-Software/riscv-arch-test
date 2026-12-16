@@ -46,10 +46,9 @@ has no IME.
 ```bash
 .github/scripts/install-sail-ime.sh <install-dir>
 export PATH=<install-dir>/bin:$PATH ACT_ALLOW_ANY_SAIL_VERSION=1
-ENABLE_EXPERIMENTAL_EXTENSIONS=True EXTENSIONS=Zvvmm32,Zvvfmm32,ExceptionsZvvm \
-  CONFIG_FILES=config/sail/sail-rv64-experimental/test_config.yaml make elfs
-./run_tests.py "$(cat config/sail/sail-rv64-experimental/run_cmd.txt)" work/sail-rv64-experimental/elfs
+ENABLE_EXPERIMENTAL_EXTENSIONS=True \
+  EXTENSIONS=Zvvmm,Zvvfmm,Zvvmtls,Zvvmttls,ExceptionsZvvmm,ExceptionsZvvfmm,ExceptionsZvvmtls,ExceptionsZvvmttls \
+  make sail-rv64-experimental
 ```
 
-The IME suites are per accumulator width: `Zvvmm8` to `Zvvmm64`, `Zvvfmm8` to `Zvvfmm64`, `Zvvmtls8` to
-`Zvvmtls64`, `Zvvmttls8` to `Zvvmttls64`, and `ExceptionsZvvm`. `EXTENSIONS=Zvvmm` selects nothing.
+These are the eight IME suites that the CI job runs. Each suite covers every SEW.

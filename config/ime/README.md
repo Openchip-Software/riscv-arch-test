@@ -116,25 +116,24 @@ warning and continues.
 
 ## Building and running
 
-The IME configurations are not run in CI (`ci.yaml`). Generate the IME suites and run one configuration:
+The IME configurations are not run in CI (`ci.yaml`). CI runs the IME suites on `config/sail/sail-rv64-experimental`.
+Build and run one configuration with its Make target:
 
 ```bash
-uv run testgen testplans -o tests --extensions Zvvmm32,Zvvfmm32,ExceptionsZvvm
-uv run act config/ime/sail-ime-rv64/test_config.yaml --test-dir tests --workdir <work> \
-  --extensions Zvvmm32,Zvvfmm32,ExceptionsZvvm --enable-experimental-extensions -k
-./run_tests.py "$(cat config/ime/sail-ime-rv64/run_cmd.txt)" <work>/sail-ime-rv64/elfs/rv64i/Zvvmm32
+ENABLE_EXPERIMENTAL_EXTENSIONS=True EXTENSIONS=Zvvmm,Zvvfmm,ExceptionsZvvmm make sail-ime-rv64
 ```
 
-The suites are per accumulator width: `Zvvmm8` to `Zvvmm64`, `Zvvfmm8` to `Zvvfmm64`, `Zvvmtls8` to
-`Zvvmtls64`, `Zvvmttls8` to `Zvvmttls64`, and the privileged suite `ExceptionsZvvm`. Without
-`--enable-experimental-extensions`, ACT skips the IME tests.
+The IME suites are `Zvvmm`, `Zvvfmm`, `Zvvmtls` and `Zvvmttls`, and the privileged suites `ExceptionsZvvmm`,
+`ExceptionsZvvfmm`, `ExceptionsZvvmtls` and `ExceptionsZvvmttls`. Each suite covers every SEW. A test file is named
+after its suite, its type extension and its instruction, for example `ZvvmmZvvi16mm-vmmacc.vv-00.S`. Without
+`ENABLE_EXPERIMENTAL_EXTENSIONS=True`, ACT skips the IME tests.
 
 ## Known issues
 
 - QEMU adds each product of a W>1 floating-point multiply-accumulate to C on its own. The specification forms
   the partial sum of the W products first. The W>1 Zvvfmm files fail on `qemu-ime-rv64` at `cp_fp_subdot`.
 - QEMU does not trap on several reserved IME cases, for example a multiply-accumulate with `vstart` != 0.
-  ExceptionsZvvm fails on `qemu-ime-rv64`.
+  The `ExceptionsZvv*` suites fail on `qemu-ime-rv64`.
 - The QEMU source maps A and B elements with the layout of the IME specification before commit 3c1b4457: each
   register holds lambda K elements of a row instead of lambda\*W. No test result shows this yet, because the W>1
   files stop at `cp_fp_subdot` first.
