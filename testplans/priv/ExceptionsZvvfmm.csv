@@ -1,0 +1,8 @@
+Instruction,Type,RV32,RV64,VECTOR,cp_vill,cp_ime_vstart,cp_ime_vl_not_multiple,cp_ime_lmul_fractional,cp_ime_vd_misaligned,cp_ime_vs1_misaligned,cp_ime_vs2_misaligned,cp_ime_vd_overlap,cp_ime_vm0,cp_ime_mx_bs16_lmul,cp_ime_mx_v0_overlap
+vfmmacc.vv,FMMACC,x,x,x,ime_SEWS_16_32_64,SEWS_16_32_64,SEWS_16_32_64,SEWS_16_32_64,SEWS_16_32_64,SEWS_16_32_64,SEWS_16_32_64,SEWS_16_32_64,SEWS_16_32_64,,
+vfwmmacc.vv,FMMACC,x,x,x,ime_SEWS_32_64,SEWS_32_64,SEWS_32_64,SEWS_32_64,SEWS_32_64,SEWS_32_64,SEWS_32_64,SEWS_32_64,,,SEWS_16
+vfqmmacc.vv,FMMACC,x,x,x,ime_SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,,e16_SEWS_16,SEWS_16_32
+vf8wmmacc.vv,FMMACC_MX,x,x,x,,,,,,,,,,e32_SEWS_32,SEWS_32_64
+vfwimmacc.vv,FMMACC_MX,x,x,x,,,,,,,,,,,SEWS_16
+vfqimmacc.vv,FMMACC_MX,x,x,x,,,,,,,,,,e16_SEWS_16,SEWS_16_32
+vf8wimmacc.vv,FMMACC_MX,x,x,x,,,,,,,,,,e32_SEWS_32,SEWS_32_64

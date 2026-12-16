@@ -1,0 +1,3 @@
+Instruction,Type,RV32,RV64,VECTOR,cp_vill,cp_ime_vstart,cp_ime_vl_not_multiple,cp_ime_lmul_fractional,cp_ime_vd_misaligned,cp_ime_masked_vd_v0,cp_ime_imm_lambda_unsupported
+vmtl.v,VLT,x,x,x,ime_SEWS_8_16_32_64,SEWS_8_16_32_64,SEWS_8_16_32_64,SEWS_8_16_32_64,SEWS_8_16_32_64,SEWS_8_16_32_64,SEWS_8_16_32_64
+vmts.v,VST,x,x,x,ime_SEWS_8_16_32_64,SEWS_8_16_32_64,SEWS_8_16_32_64,SEWS_8_16_32_64,SEWS_8_16_32_64,,SEWS_8_16_32_64
