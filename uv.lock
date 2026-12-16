@@ -41,7 +41,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.12.5" },
     { name = "pyjson5", specifier = ">=2" },
     { name = "rich", specifier = ">=14.3.4" },
-    { name = "riscv-udb", url = "https://github.com/Openchip-Software/riscv-unified-db/archive/ef4fb651c55d576538ae9be265c538360efa5a92.tar.gz" },
+    { name = "riscv-udb", url = "https://github.com/Openchip-Software/riscv-unified-db/archive/5b891a64512cb910a683304b9c4c57191337eb63.tar.gz" },
     { name = "ruamel-yaml", specifier = ">=0.18.16" },
     { name = "typer", specifier = ">=0.23.1" },
 ]
@@ -109,7 +109,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "riscv-udb", url = "https://github.com/Openchip-Software/riscv-unified-db/archive/ef4fb651c55d576538ae9be265c538360efa5a92.tar.gz" },
+    { name = "riscv-udb", url = "https://github.com/Openchip-Software/riscv-unified-db/archive/5b891a64512cb910a683304b9c4c57191337eb63.tar.gz" },
     { name = "ruamel-yaml", specifier = ">=0.18.16" },
     { name = "typer", specifier = ">=0.23.1" },
 ]
@@ -502,7 +502,7 @@ wheels = [
 [[package]]
 name = "riscv-udb"
 version = "0.1.0a0"
-source = { url = "https://github.com/Openchip-Software/riscv-unified-db/archive/ef4fb651c55d576538ae9be265c538360efa5a92.tar.gz" }
+source = { url = "https://github.com/Openchip-Software/riscv-unified-db/archive/5b891a64512cb910a683304b9c4c57191337eb63.tar.gz" }
 dependencies = [
     { name = "jsonschema" },
     { name = "referencing" },
@@ -511,7 +511,7 @@ dependencies = [
     { name = "typer" },
     { name = "z3-solver" },
 ]
-sdist = { hash = "sha256:88c9ca9f3df047351af319b1eab32fff9d8ab8bf20c5984a249701c9651e3309" }
+sdist = { hash = "sha256:625a2ac9c112166027feaa38994661271e720defaf030d7f1bc27aae888a7827" }
 
 [package.metadata]
 requires-dist = [

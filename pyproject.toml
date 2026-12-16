@@ -8,7 +8,7 @@ dev = [ "pyright==1.1.414", "ruff==0.17.6" ]
 [tool.uv]
 # riscv-udb from the Openchip-Software fork, branch ime/py-main. Its package data bundles the IME overlay
 # (spec/custom/isa/ime). An archive URL, because a git source would also clone the udb submodules.
-sources.riscv-udb = { url = "https://github.com/Openchip-Software/riscv-unified-db/archive/ef4fb651c55d576538ae9be265c538360efa5a92.tar.gz" }
+sources.riscv-udb = { url = "https://github.com/Openchip-Software/riscv-unified-db/archive/5b891a64512cb910a683304b9c4c57191337eb63.tar.gz" }
 exclude-newer = "7 days"
 # Take new UDB releases at once. Renovate also skips the release-age wait for UDB.
 exclude-newer-package = { riscv-udb = false }
