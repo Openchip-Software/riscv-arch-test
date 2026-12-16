@@ -15,7 +15,6 @@ from testgen.constants import (
     PRIV_EXCLUDE_REGS,
     PRIV_TRAP_SIGUPD_COUNT,
     TESTCASES_PER_FILE,
-    VLEN_MAX,
     get_flen_for_extensions,
 )
 from testgen.coverpoints import generate_tests_for_coverpoint
@@ -161,10 +160,12 @@ def _generate_unpriv_tests_for_instruction(
     for file_idx, test_file_chunks in enumerate(test_files):
         _append_sig_reg_reset(test_file_chunks)
         if is_vector:
+            vector_data = get_instruction_type_config(instr_type).vector_data
+            assert vector_data is not None
             extra_defines = [
                 "#define RVTEST_VECTOR",
                 "#define VDSEW 64",
-                f"#define RVTEST_VLEN_MAX {VLEN_MAX}",
+                f"#define RVTEST_VLEN_MAX {vector_data.vlen_max}",
             ]
         else:
             extra_defines = []

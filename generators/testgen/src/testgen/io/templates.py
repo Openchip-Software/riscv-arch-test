@@ -126,7 +126,7 @@ def canonicalize_extensions(
         ext_components.append("D")  # Add D if any double precision floating point extension is present
     if any(
         ext in ext_components
-        for ext in ["Zcf", "D", "Zfh", "Zfhmin", "Zfa", "Zfbfmin", "Zvfh", "Zvfhmin", "Zve32f", "Zve64f"]
+        for ext in ["Zcf", "D", "Zfh", "Zfhmin", "Zfa", "Zfbfmin", "Zvfh", "Zvfhmin", "Zve32f", "Zve64f", "Zvvfmm"]
     ):
         ext_components.append("F")  # Add F if any floating point extension is present
 
@@ -134,8 +134,9 @@ def canonicalize_extensions(
     if any(ext.startswith("Zv") for ext in ext_components) and not any(
         ext in base_vector_extensions for ext in ext_components
     ):
-        # Add Zve32x a vector extension is present and no base extension is specified
-        ext_components.append("Zve32x")
+        # Add Zve32x a vector extension is present and no base extension is specified.
+        # The IME floating-point multiply-accumulates (Zvvfmm) need Zve32f.
+        ext_components.append("Zve32f" if "Zvvfmm" in ext_components else "Zve32x")
 
     ext_components = list(dict.fromkeys(ext_components))  # Remove duplicates while preserving order
 

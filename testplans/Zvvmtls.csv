@@ -1,0 +1,5 @@
+Instruction,Type,RV32,RV64,ExtraExtensions,VECTOR,cp_asm_count,cp_vd,cp_vs3,cp_rs1,cp_rs2,cp_ld,cp_imm_lambda,cp_masking_edges,cr_lambda_lmul,cp_tile_vl,cr_tile_vtype_agnostic
+vmtl.v,VLT,x,x,,x,SEWS_8_16_32,SEWS_8_16_32,,nx0_SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32
+vmtl.v,VLT,x,x,Zve64x,x,SEWS_64,SEWS_64,,nx0_SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64
+vmts.v,VST,x,x,,x,SEWS_8_16_32,,SEWS_8_16_32,nx0_SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,SEWS_8_16_32,
+vmts.v,VST,x,x,Zve64x,x,SEWS_64,,SEWS_64,nx0_SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,SEWS_64,

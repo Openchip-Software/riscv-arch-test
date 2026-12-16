@@ -62,6 +62,9 @@ def _write_if_changed(path: Path, content: str) -> None:
 
 Testplan = dict[tuple[str, str], list[str]]
 
+# Row types that share the sample template of another type
+SAMPLE_TYPE_ALIASES = {"FMMACC_MX": "FMMACC"}
+
 
 def _parse_testplan_groups(csv_path: Path) -> dict[tuple[str, ...], Testplan]:
     """Parse a testplan CSV into (instruction, type) -> coverpoints, grouped by ExtraExtensions entry.
@@ -88,6 +91,7 @@ def _parse_testplan_groups(csv_path: Path) -> dict[tuple[str, ...], Testplan]:
                 if key == "Type":
                     # TODO: Expand the list of aliased types to avoid duplicate sample function templates
                     sample_type = value.removesuffix("_RD_NX0")
+                    sample_type = SAMPLE_TYPE_ALIASES.get(sample_type, sample_type)
                     cps.append(f"sample_{sample_type}")
                 else:
                     # For special entries, append the value as a suffix
@@ -382,6 +386,38 @@ def _guard(extension: tuple[str, ...], content: str) -> str:
     return content
 
 
+_IME_FP_TYPE_RE = re.compile(r"Zvv(?:xn|x)?(i4|i8|ofp4|ofp8|fp16|bf16|fp32|fp64)(ofp8|fp16|bf16|fp32|fp64)?mm")
+
+
+def _ime_fp_format(extension: tuple[str, ...]) -> str:
+    """
+    Sample condition that selects the encodings of an IME floating-point type extension. vtype.altfmt selects the C
+    format together with SEW: BF16 needs 1, FP16, FP32 and FP64 need 0, and an OFP8 C takes either. altfmt_A and
+    altfmt_B select a 16-bit input format: FP16 needs both 0 and BF16 both 1. Mixed FP16 and BF16 inputs need both
+    extensions, so neither single-format row samples them. The other inputs are not checked: OFP8 takes either
+    value, OFP4 rejects 1, FP32 and FP64 ignore the fields, and for integer inputs they select signedness.
+    """
+    match = next((m for ext in extension if (m := _IME_FP_TYPE_RE.fullmatch(ext))), None)
+    if not match:
+        return ""
+    inputs, c_format = match.group(1), match.group(2) or match.group(1)
+    c_altfmt = {"bf16": 1, "fp16": 0, "fp32": 0, "fp64": 0}.get(c_format, -1)
+    ab_altfmt = {"bf16": 1, "fp16": 0}.get(inputs, -1)
+    return f" && ime_fp_format(hart, issue, {c_altfmt}, {ab_altfmt})"
+
+
+def _sample_call(
+    templates: dict[str, str], template: str, key: tuple[str, str], name: str, extension: tuple[str, ...], effew: str
+) -> str:
+    """Sample call for one row. A vector row type with its own sample template (e.g. FMMACC) uses it."""
+    instr, instr_type = key
+    typed = f"{template}_{instr_type}"
+    if template == "covergroup_sample_vector" and typed in templates:
+        call = customize_template(templates, typed, name, instr, effew=effew)
+        return call.replace("@FPFORMAT@", _ime_fp_format(extension))
+    return customize_template(templates, template, name, instr, effew=effew)
+
+
 def _extra_name(arch: str, extension: tuple[str, ...]) -> str:
     """Name prefix for an ExtraExtensions group: the suite followed by its extensions, e.g. ZfaZfhD for Zfh:D."""
     return arch + "".join(extension)
@@ -410,25 +446,23 @@ def _gen_covergroup_samples(
     """Generate covergroup sample function calls for matching instructions and ExtraExtensions rows."""
     lines: list[str] = []
     template = "covergroup_case_sample" if not is_vector else "covergroup_sample_vector"
-    for key in sorted(set(instr_keys).union(*extras.values())):
-        instr = key[0]
-        extra_rows = [extension for extension, group in sorted(extras.items()) if key in group]
+    all_keys = sorted(set(instr_keys).union(*extras.values()))
+    # One case arm per instruction: ExtraExtensions rows can give one instruction several types
+    for instr in sorted({key[0] for key in all_keys}):
+        base_calls: list[str] = []
+        extra_calls: dict[tuple[str, ...], list[str]] = defaultdict(list)
+        for key in (key for key in all_keys if key[0] == instr):
+            if key in tp and _matches_xlen(tp[key], has_rv32, has_rv64):
+                base_calls.append(_sample_call(templates, template, key, arch, (), effew))
+            for ext, group in sorted(extras.items()):
+                if key in group and _matches_xlen(group[key], has_rv32, has_rv64):
+                    extra_calls[ext].append(_sample_call(templates, template, key, _extra_name(arch, ext), ext, effew))
 
-        if key in tp and _matches_xlen(tp[key], has_rv32, has_rv64):
-            base_calls = [customize_template(templates, template, arch, instr, effew=effew)]
-        else:
-            base_calls = []
-
-        extra_calls = {
-            ext: customize_template(templates, template, _extra_name(arch, ext), instr, effew=effew)
-            for ext in extra_rows
-            if _matches_xlen(extras[ext][key], has_rv32, has_rv64)
-        }
         if not base_calls and len(extra_calls) == 1:
-            ((ext, call),) = extra_calls.items()
-            lines.append(_guard(ext, _gen_sample_arm(templates, instr, [call])))
+            ((ext, calls),) = extra_calls.items()
+            lines.append(_guard(ext, _gen_sample_arm(templates, instr, calls)))
         elif len(base_calls) + len(extra_calls) > 0:
-            guarded_calls = [_guard(ext, call) for ext, call in extra_calls.items()]
+            guarded_calls = [_guard(ext, "".join(calls)) for ext, calls in sorted(extra_calls.items())]
             lines.append(_gen_sample_arm(templates, instr, base_calls + guarded_calls))
 
     return "".join(lines)
@@ -444,10 +478,13 @@ def _gen_instruction_samples(
 ) -> str:
     """Generate instruction sample case entries (the decode switch body)."""
     lines: list[str] = []
+    done: set[str] = set()
     for instr, _instr_type in instr_keys:
         cps = tp[(instr, _instr_type)]
-        if not _matches_xlen(cps, has_rv32, has_rv64):
+        # An instruction with several row types decodes its operands once
+        if not _matches_xlen(cps, has_rv32, has_rv64) or instr in done:
             continue
+        done.add(instr)
         lines.extend(customize_template(templates, cp, arch, instr) for cp in cps if cp.startswith("sample_"))
     return "".join(lines)
 
