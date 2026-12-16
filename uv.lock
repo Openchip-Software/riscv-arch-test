@@ -41,7 +41,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.12.5" },
     { name = "pyjson5", specifier = ">=2" },
     { name = "rich", specifier = ">=14.3.4" },
-    { name = "riscv-udb", specifier = ">=0.1.0a0" },
+    { name = "riscv-udb", url = "https://github.com/Openchip-Software/riscv-unified-db/archive/08d5021cddcccdbab8b798cde806bf88cd01382a.tar.gz" },
     { name = "ruamel-yaml", specifier = ">=0.18.16" },
     { name = "typer", specifier = ">=0.23.1" },
 ]
@@ -109,7 +109,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "riscv-udb", specifier = ">=0.1.0a0" },
+    { name = "riscv-udb", url = "https://github.com/Openchip-Software/riscv-unified-db/archive/08d5021cddcccdbab8b798cde806bf88cd01382a.tar.gz" },
     { name = "ruamel-yaml", specifier = ">=0.18.16" },
     { name = "typer", specifier = ">=0.23.1" },
 ]
@@ -502,7 +502,7 @@ wheels = [
 [[package]]
 name = "riscv-udb"
 version = "0.1.0a0"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://github.com/Openchip-Software/riscv-unified-db/archive/08d5021cddcccdbab8b798cde806bf88cd01382a.tar.gz" }
 dependencies = [
     { name = "jsonschema" },
     { name = "referencing" },
@@ -511,9 +511,16 @@ dependencies = [
     { name = "typer" },
     { name = "z3-solver" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/68/c7/f543aaba65b16d9f8bf9c254d369aeb3a301881ab28afabc76f0b436c54e/riscv_udb-0.1.0a0.tar.gz", hash = "sha256:574b030603617a273a98d524538a99c26066a79fea432a2ead7204c9b08b25da", size = 6614692, upload-time = "2026-12-11T18:52:56.13Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b2/d9/8cada32d3d7e5e06cd2d1ba04f9f8dc5437e4f0352bf15c3b1b9057a413d/riscv_udb-0.1.0a0-py3-none-any.whl", hash = "sha256:a73600b09970a506855d796e666ba884e2761312210b40fcf26d5b6226623af8", size = 8611677, upload-time = "2026-12-11T18:52:54.233Z" },
+sdist = { hash = "sha256:551e57866bd10c5b16f5846726ffb1f47a541097d0036dc762ce544b77735075" }
+
+[package.metadata]
+requires-dist = [
+    { name = "jsonschema", specifier = ">=4.26" },
+    { name = "referencing", specifier = ">=0.37" },
+    { name = "rich", specifier = ">=15" },
+    { name = "ruamel-yaml", specifier = ">=0.19.1" },
+    { name = "typer", specifier = ">=0.20" },
+    { name = "z3-solver", specifier = ">=4.13,<5" },
 ]
 
 [[package]]
