@@ -3,7 +3,7 @@
     //////////////////////////////////////////////////////////////////////////////////
 
     cp_fp_rnd : coverpoint get_csr_field(ins.hart, ins.issue, `SAMPLE_BEFORE, CSR_FCSR, "frm")  iff (ins.trap == 0 )  {
-        // FCSR.frm for a multiply-accumulate whose partial sum is not exact in the C format (disclosed rnd = frm)
+        // FCSR.frm for a multiply-accumulate whose partial sum is not exact in the C format
         bins frm_rne = {3'b000};
         bins frm_rtz = {3'b001};
         bins frm_rdn = {3'b010};

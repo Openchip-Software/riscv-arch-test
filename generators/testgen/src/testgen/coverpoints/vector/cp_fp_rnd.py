@@ -74,10 +74,11 @@ def rnd_values(
 def make_fp_rnd(instr_name: str, instr_type: str, coverpoint: str, test_data: TestData) -> list[TestChunk]:
     """
     FP multiply-accumulate where the group partial sum S of C[0][0] is not exact in the C format, and C0 + S is.
-    With rnd = frm the implementation adds round(S) to C0; with rnd = xct it adds S. The results differ in every
-    rounding mode. Sail computes rnd = frm, so each testcase runs only on a DUT that discloses rnd = frm and psm = 0
-    for its (SEW, W, lambda). All other products are zero, so the group size G does not change S. One bin per frm value
-    and lambda.
+    With rnd = xct the implementation adds S to C0; with rnd = frm it adds round(S), and with rnd = rto it adds S
+    rounded to odd. The results differ in every rounding mode. Sail computes the expected value with the rnd of the
+    configuration's sail.json, which must equal the rnd that the DUT discloses. Sail computes only psm = 0, so each
+    testcase runs only on a DUT that discloses psm = 0 for its (SEW, W, lambda). All other products are zero, so the
+    group size G does not change S. One bin per frm value and lambda.
     """
     sews, coverpoint = extract_coverpoint_sews(coverpoint)
     test_chunks: list[TestChunk] = []
@@ -99,10 +100,7 @@ def make_fp_rnd(instr_name: str, instr_type: str, coverpoint: str, test_data: Te
 
         for lambda_value in ime_lambdas(sew):
             index = lambda_value.bit_length() - 1
-            guard = (
-                f"defined(UDB_ZVVM_FP_RND_SEW{sew}_W{w}_IDX{index}_FRM)"
-                f" && ((UDB_ZVVM_FP_PSM_SEW{sew}_W{w}_MASK & {1 << index}) == 0)"
-            )
+            guard = f"((UDB_ZVVM_FP_PSM_SEW{sew}_W{w}_MASK & {1 << index}) == 0)"
             for frm, frm_name in enumerate(FRM_NAMES):
                 count = IME_VLEN_MAX * lmul // sew
                 a = [sum(fp_bits(av, input_fmt) << (i * lane_bits) for i, (av, _) in enumerate(products))] + [0] * (
@@ -137,7 +135,7 @@ def make_fp_rnd(instr_name: str, instr_type: str, coverpoint: str, test_data: Te
                     **labels,
                 )
                 desc = (
-                    f"cp_fp_rnd (Test a partial sum that is not exact in {output_fmt}, rnd = frm, lambda = {lambda_value}, "
+                    f"cp_fp_rnd (Test a partial sum that is not exact in {output_fmt}, lambda = {lambda_value}, "
                     f"frm = {frm_name}, sew = {sew})"
                 )
                 tc = format_single_testcase(
