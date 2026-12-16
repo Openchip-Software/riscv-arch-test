@@ -3,6 +3,9 @@
 # CI configuration for Sail reference model
 
 ci_enabled: true
+# The matrix Sail has no IME. See sail-rv64-experimental/README.md.
+exclude_configs:
+  - sail-rv64-experimental
 exclude_extensions: []
 shards: 1
 config_shards:
