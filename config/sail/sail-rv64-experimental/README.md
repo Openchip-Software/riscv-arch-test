@@ -1,7 +1,7 @@
 # sail-rv64-experimental
 
 `sail-rv64-experimental` is `config/sail/sail-rv64-max` with the Integrated Matrix Extension (IME). It runs the IME
-suites in the `sail-rv64-experimental` job of `.github/workflows/regress.yml`. Sail is both the reference model and
+suites in the `sail-rv64-experimental` job of `.github/workflows/ime.yml`. Sail is both the reference model and
 the DUT, so the job shows that the IME tests build, select, and pass their self-checks.
 
 ## Interim reference model

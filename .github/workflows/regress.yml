@@ -253,77 +253,6 @@ jobs:
           name: spike-rv64-experimental-logs
           path: work/spike-rv64-experimental/logs
 
-  # IME suites on the Sail IME fork. The official Sail release does not define IME yet, so
-  # install-sail-ime.sh builds the fork. riscv-udb with the IME overlay comes from the uv sources.
-  sail-rv64-experimental:
-    name: Sail (experimental extensions)
-    runs-on: ubuntu-latest
-    env:
-      # The Sail IME fork reports version 0.16.
-      ACT_ALLOW_ANY_SAIL_VERSION: "1"
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - name: Set up tools
-        uses: $/.github/actions/setup-tools
-        with:
-          install-architecture-tools: "true"
-
-      - name: Install runtime dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libgmp-dev
-
-      - name: Compute simulator cache key
-        id: sail-ime-cache-key
-        run: |
-          hash="$(sha256sum .github/scripts/install-sail-ime.sh)"
-          echo "key=sail-ime-${hash:0:12}" >> "$GITHUB_OUTPUT"
-
-      - name: Restore cached simulator
-        id: cache-restore
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ${{ github.workspace }}/sail-ime
-          key: ${{ steps.sail-ime-cache-key.outputs.key }}
-
-      - name: Install simulator
-        if: steps.cache-restore.outputs.cache-hit != 'true'
-        run: bash .github/scripts/install-sail-ime.sh "${GITHUB_WORKSPACE}/sail-ime"
-
-      - name: Save cached simulator
-        if: github.ref == 'refs/heads/act4' && steps.cache-restore.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ${{ github.workspace }}/sail-ime
-          key: ${{ steps.sail-ime-cache-key.outputs.key }}
-
-      # Prepended to PATH, so this sail_riscv_sim replaces the official release from setup-tools.
-      - name: Add simulator to PATH
-        run: echo "$GITHUB_WORKSPACE/sail-ime/bin" >> "$GITHUB_PATH"
-
-      - name: Build ELFs
-        run: |
-          ENABLE_EXPERIMENTAL_EXTENSIONS=True \
-          EXTENSIONS=Zvvmm,Zvvfmm,Zvvmtls,Zvvmttls,ExceptionsZvvmm,ExceptionsZvvfmm,ExceptionsZvvmtls,ExceptionsZvvmttls \
-          CONFIG_FILES=config/sail/sail-rv64-experimental/test_config.yaml \
-          make elfs
-
-      - name: Run tests
-        run: |
-          ./run_tests.py "$(cat config/sail/sail-rv64-experimental/run_cmd.txt)" \
-            work/sail-rv64-experimental/elfs
-
-      - name: Upload logs
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: sail-rv64-experimental-logs
-          path: work/sail-rv64-experimental/logs
-
   vector-testgen:
     name: Vector Testgen
     runs-on: ubuntu-latest
@@ -454,7 +383,6 @@ jobs:
         lint,
         regress,
         spike-rv64-experimental,
-        sail-rv64-experimental,
         vector-testgen,
         check-tests,
         python-versions,
